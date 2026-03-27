@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strings"
 )
@@ -27,6 +28,13 @@ func humanSize(b int64) string {
 }
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "--version" {
+		fmt.Printf("lsh v1.0.0\n")
+		fmt.Printf("Go:  %s\n", runtime.Version())
+		fmt.Printf("OS:  %s/%s\n", runtime.GOOS, runtime.GOARCH)
+		return
+	}
+
 	dir := "."
 	if len(os.Args) > 1 {
 		dir = os.Args[1]
